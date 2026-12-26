@@ -1,0 +1,6 @@
+[project]
+name = "bass-clef-cards"
+version = "0.1.0"
+description = "Generate Anki bass clef flash cards with LilyPond SVG notation"
+requires-python = ">=3.12"
+dependencies = []
