@@ -1,30 +1,62 @@
 # 5-String Bass Clef Anki Flashcard Generator
 
-Generates single-measure bass clef flashcard SVGs and Anki-ready `anki_import.csv` files for a **5-string, 24-fret electric bass** (sounding **B0** to **G4**, written **B1** to **G5** in standard transposing bass notation). Each card displays a bass clef with a centered quarter note, no time signature, and no closing barline.
+Generates bass clef flashcard SVGs and Anki-ready `anki_import.csv` files for a **5-string, 24-fret electric bass** (sounding **B0** to **G4**, written **B1** to **G5** in standard transposing bass notation). Each card displays a bass clef with a centered quarter note, no time signature, and no closing barline. Cards include sharps, flats, and naturals.
+
+
+| Front | Back |
+| :---: | :---: |
+| <img src="nat_01_B1.svg" width="560"> | B1 (written) / B0 (sounding) |
+| <img src="acc_18_Gb3.svg" width="560"> | Gb3 (written) / Gb2 (sounding) |
+| <img src="nat_27_G5.svg" width="560"> | G5 (written) / G4 (sounding) |
+
 
 ## Prerequisites
 
 - **Python 3.10+** (standard library only: `argparse`, `csv`, `re`, `subprocess`, `xml.etree.ElementTree`, `pathlib`)
+- **Git** (for cloning the repository)
+- **uv** (for environment and script execution)
 - **LilyPond 2.24+** with `lilypond` available on your `PATH`
 - **Anki Desktop** (for importing CSVs, custom note types, and exporting `.apkg` packages)
+
+## Development Setup (`uv`)
+
+Clone the repository, enter the project directory, create a local `.venv`, and sync the environment:
+
+```bash
+git clone <repository-url>
+cd bass-anki-generator
+
+# Create the virtual environment at .venv
+uv venv
+
+# Sync dependencies (if pyproject.toml / uv.lock are present)
+uv sync
+```
+
+To run commands inside the virtual environment interactively, you can also activate `.venv`:
+
+```bash
+source .venv/bin/activate   # macOS / Linux
+# .venv\Scripts\activate    # Windows (PowerShell)
+```
 
 ## Usage
 
 ```bash
 # Generate both separate sets (naturals and accidentals)
-python generate_bass_cards.py --mode both
+uv run generate_bass_cards.py --mode both
 
 # Naturals only
-python generate_bass_cards.py --mode naturals
+uv run generate_bass_cards.py --mode naturals
 
 # Accidentals only (sharps and flats)
-python generate_bass_cards.py --mode accidentals
+uv run generate_bass_cards.py --mode accidentals
 
 # Single combined deck (naturals + sharps + flats)
-python generate_bass_cards.py --mode all
+uv run generate_bass_cards.py --mode all
 
 # Custom output directory
-python generate_bass_cards.py --mode both --out-dir my_bass_decks
+uv run generate_bass_cards.py --mode both --out-dir my_bass_decks
 ```
 
 ## Output Structure
